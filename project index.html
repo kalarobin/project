@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Style & Stone | E-Commerce</title>
+  <style>
+    /* Reset & Base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    body {
+      background: #121212;
+      color: #eee;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    header {
+      background: #1e1e1e;
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    header h1 {
+      font-size: 1.8rem;
+      color: #ffcc00;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: #eee;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    nav ul li a:hover {
+      color: #ffcc00;
+    }
+    .cart-icon {
+      cursor: pointer;
+      font-weight: bold;
+      color: #ffcc00;
+    }
+
+    /* Hero */
+    .hero {
+      background: url('https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3') no-repeat center/cover;
+      height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+    }
+    .hero h2 {
+      font-size: 3rem;
+      color: #ffcc00;
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
+    }
+    .hero p {
+      margin-top: 1rem;
+      font-size: 1.2rem;
+      color: #ddd;
+    }
+
+    /* Product Grid */
+    .products {
+      padding: 3rem 5%;
+    }
+    .products h2 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      color: #ffcc00;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: #1e1e1e;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+      text-align: center;
+      padding-bottom: 1rem;
+      transition: transform 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    .card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+    .card h3 {
+      margin: 1rem 0 0.5rem;
+      font-size: 1.2rem;
+      color: #fff;
+    }
+    .card p {
+      color: #aaa;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+    .price {
+      color: #ffcc00;
+      font-weight: bold;
+      margin-bottom: 0.8rem;
+    }
+    .btn {
+      background: #ffcc00;
+      color: #000;
+      padding: 0.6rem 1.2rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    .btn:hover {
+      background: #e6b800;
+    }
+
+    /* Cart Sidebar */
+    .cart {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 350px;
+      height: 100%;
+      background: #1e1e1e;
+      box-shadow: -4px 0 10px rgba(0,0,0,0.7);
+      padding: 1rem;
+      transition: right 0.4s ease;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+    }
+    .cart.active {
+      right: 0;
+    }
+    .cart h2 {
+      color: #ffcc00;
+      margin-bottom: 1rem;
+    }
+    .cart-items {
+      flex-grow: 1;
+      overflow-y: auto;
+      margin-bottom: 1rem;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.8rem;
+      border-bottom: 1px solid #333;
+      padding-bottom: 0.5rem;
+    }
+    .cart-item span {
+      font-size: 0.9rem;
+    }
+    .cart-total {
+      font-weight: bold;
+      margin: 1rem 0;
+      color: #ffcc00;
+    }
+    .checkout-btn {
+      background: #ffcc00;
+      color: #000;
+      padding: 0.8rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .close-cart {
+      text-align: right;
+      margin-bottom: 1rem;
+      cursor: pointer;
+      color: #ffcc00;
+      font-weight: bold;
+    }
+
+    /* Footer */
+    footer {
+      background: #1e1e1e;
+      text-align: center;
+      padding: 1.5rem;
+      margin-top: 3rem;
+      font-size: 0.9rem;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>Style & Stone</h1>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Shop</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+        <li class="cart-icon" onclick="toggleCart()">🛒 Cart (<span id="cart-count">0</span>)</li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h2>Discover Timeless Jewelry</h2>
+    <p>Luxury that defines you</p>
+  </section>
+
+  <!-- Products -->
+  <section class="products">
+    <h2>Featured Collection</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="download (2).jpeg" alt="Diamond Necklace">
+        <h3>Diamond Necklace</h3>
+        <p>Elegant handcrafted design</p>
+        <div class="price" data-price="25000">₹25,000</div>
+        <button class="btn" onclick="addToCart('Diamond Necklace', 25000)">Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="images.jpeg" alt="Gold Bangles">
+        <h3>Gold Bangles</h3>
+        <p>Traditional fine artistry</p>
+        <div class="price" data-price="18000">₹18,000</div>
+        <button class="btn" onclick="addToCart('Gold Bangles', 18000)">Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="download (1).jpeg" alt="Earrings">
+        <h3>Antique Earrings</h3>
+        <p>Royal ethnic touch</p>
+        <div class="price" data-price="12500">₹12,500</div>
+        <button class="btn" onclick="addToCart('Antique Earrings', 12500)">Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="M005.jpg" alt="Silver Bracelet">
+        <h3>Silver Bracelet</h3>
+        <p>Modern bold style</p>
+        <div class="price" data-price="7800">₹7,800</div>
+        <button class="btn" onclick="addToCart('Silver Bracelet', 7800)">Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="photo-1605100804763-247f67b3557e.avif" alt="Chain Necklace">
+        <h3>Chain Necklace</h3>
+        <p>Minimalist daily wear</p>
+        <div class="price" data-price="15000">₹15,000</div>
+        <button class="btn" onclick="addToCart('Chain Necklace', 15000)">Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="download.jpeg" alt="Stylish Necklace">
+        <h3>Stylish Necklace</h3>
+        <p>Perfect for every occasion</p>
+        <div class="price" data-price="22000">₹22,000</div>
+        <button class="btn" onclick="addToCart('Stylish Necklace', 22000)">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cart Sidebar -->
+  <div class="cart" id="cart">
+    <div class="close-cart" onclick="toggleCart()">✖ Close</div>
+    <h2>Your Cart</h2>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-total" id="cart-total">Total: ₹0</div>
+    <button class="checkout-btn">Checkout</button>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 Style & Stone. All Rights Reserved.
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    let cart = [];
+    let cartCount = 0;
+    let total = 0;
+
+    function toggleCart() {
+      document.getElementById('cart').classList.toggle('active');
+    }
+
+    function addToCart(product, price) {
+      // Add item
+      cart.push({ product, price });
+      cartCount++;
+      total += price;
+
+      // Update UI
+      document.getElementById('cart-count').innerText = cartCount;
+      document.getElementById('cart-total').innerText = 'Total: ₹' + total.toLocaleString();
+
+      let itemDiv = document.createElement('div');
+      itemDiv.classList.add('cart-item');
+      itemDiv.innerHTML = `<span>${product}</span><span>₹${price.toLocaleString()}</span>`;
+      document.getElementById('cart-items').appendChild(itemDiv);
+    }
+  </script>
+</body>
+</html>
